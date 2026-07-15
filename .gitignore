@@ -28,15 +28,22 @@ Thumbs.db
 *.mat
 
 # Generated Plots & Figures
-Code/Figures/
+# Ignore everything in Figures, but keep the .gitkeep file
+Code/Figures/*
+!Code/Figures/.gitkeep
 *.fig
 *.png
 *.eps
 
 # Generated Statistics & Fits
-Code/Stats_Output/
-Code/fitted_plots/
+# Ignore everything in Stats_Output, but keep the .gitkeep file
+Code/Stats_Output/*
+!Code/Stats_Output/.gitkeep
 
-# Generated Outlier and Curve CSVs (Keeps raw Data/ CSVs intact)
+# Ignore everything in fitted_plots, but keep the .gitkeep file
+Code/fitted_plots/*
+!Code/fitted_plots/.gitkeep
+
+# Generated Outlier and Curve CSVs
 Code/OutlierSummary_*.csv
 Code/MedianCurve_*.csv
