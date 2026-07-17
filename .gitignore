@@ -26,6 +26,7 @@ Thumbs.db
 
 # MATLAB Workspace Data
 *.mat
+*.asv
 
 # Generated Plots & Figures
 # Ignore everything in Figures, but keep the .gitkeep file
