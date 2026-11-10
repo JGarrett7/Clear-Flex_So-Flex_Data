@@ -3,7 +3,7 @@ function [] = PlotRI(data, FigureWidth)
 %
 %   Detailed explanation:
 %   This function generates two types of plots. First, it iterates through 
-%   each tested wavelength and generates a boxchart showing the Refractive 
+%   each tested wavelength and draws box plots showing the Refractive
 %   Index distribution across material ratios (with a linear trendline). 
 %   Second, it uses the median RI values to solve Cauchy's equation for 
 %   each ratio, plotting the continuous spectral curves from 400 to 1100 nm.
@@ -26,12 +26,12 @@ wavelengths = unique(data.ri.wavelength);
 mediandata = table('Size', [0, 3], 'VariableTypes', {'double', 'string', 'double'}, ...
                    'VariableNames', {'wavelength', 'ratio', 'median_ri'});
 
-%% --- 1. Boxcharts per Wavelength ---
+%% --- 1. Box Plots per Wavelength ---
 x_positions = 0:5; % Numeric offsets for the 6 ratios
 
 for w_idx = 1:length(wavelengths)
     
-    % Initialize dynamic arrays for boxchart
+    % Initialize dynamic arrays for the box plots
     x_all = [];
     y_all = [];
     medians = zeros(1, length(ratios));
@@ -59,19 +59,17 @@ for w_idx = 1:length(wavelengths)
         mediandata(row_idx, :) = medians_cell;
     end
     
-    % --- Plotting Boxcharts ---
+    % --- Plotting Box Plots ---
     figName = sprintf('Effects of Urethane Plasticizer on RI at %d nm', wavelengths(w_idx));
     fig = figure('Name', figName);
     axes1 = axes('Parent', fig);
     hold(axes1, 'on');
     
-    b = boxchart(axes1, x_all, y_all);
-    b.LineWidth = 1.5;
-    b.MarkerStyle = 'none'; % Hide secondary boxchart outliers
+    DrawBoxes(axes1, x_all, y_all); % Whiskers extend to the minimum and maximum
     
-    % Fit and plot linear trendline
+    % Fit and plot linear trendline in the second default color (as published)
     [ratio_fit, gof] = fit(transpose(x_positions), transpose(medians), 'poly1');
-    h_trend = plot(axes1, x_positions, ratio_fit(x_positions), 'LineWidth', 1.5);
+    h_trend = plot(axes1, x_positions, ratio_fit(x_positions), 'LineWidth', 1.5, 'SeriesIndex', 2);
     
     % Format equation for the legend
     form = sprintf('y = %.3ex+%.3f\n(R^2 = %.3f)', ratio_fit.p1, ratio_fit.p2, gof.rsquare);
@@ -85,7 +83,8 @@ for w_idx = 1:length(wavelengths)
     y_limits = ylim(axes1);
     spacing = 0.002;
     min_tick = floor(y_limits(1)/spacing) * spacing;
-    max_tick = ceil(y_limits(2)/spacing) * spacing;
+    max_tick = ceil(y_limits(2)/spacing) * spacing + spacing; % One tick of headroom so the legend doesn't cover a whisker
+    ylim(axes1, [min_tick, max_tick]);
     yticks(axes1, min_tick:spacing:max_tick);
     
     lgd = legend(axes1, h_trend, form);

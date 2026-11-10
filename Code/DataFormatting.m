@@ -5,8 +5,8 @@ function [data] = DataFormatting()
 %   This function traverses the 'Data' directory, reading raw CSV and XLSM 
 %   files for Absorbance, Refractive Index, Hardness, and Tensile testing.
 %   It handles baseline shift calculations for optical data using empty glass 
-%   samples, and converts engineering stress/strain to true Cauchy stress 
-%   for the tensile data before extracting the cyclic loops.
+%   samples, and calculates the tensile stress as s_yy*(1 + E_yy), using the
+%   full-field Lagrange strain, E_yy, before extracting the cyclic loops.
 %
 %   Outputs:
 %       data - Master struct containing '.current', '.aged', and '.models' fields
@@ -99,7 +99,7 @@ data.baseline_shift = median(glassdata, 2) ./ 2;
             T.ratio(row_ptr:stop) = ratio;
             row_ptr = stop + 1;
         end
-        T.days_between = daysact(T.pour_date, T.test_date);
+        T.days_between = cure_days(T.pour_date, T.test_date);
     end
 
 %% --- Absorbance Data ---
@@ -120,14 +120,16 @@ data.aged.ri = read_folder_data(ri_2026, ri_var_types, ri_var_names, 'ri');
 % Hardness is stored in a single master spreadsheet rather than individual CSVs
 data.current.hardness = table('Size', [height(readtable(fullfile(directory, 'Hardness', 'Durometer.csv'))), length(hardness_var_types)], ...
                               'VariableTypes', hardness_var_types, 'VariableNames', hardness_var_names);
-raw_hardness = readtable(fullfile(directory, 'Hardness', 'Durometer.csv'), 'ReadVariableNames', false, 'Range', 'A:E');
+raw_hardness = readtable(fullfile(directory, 'Hardness', 'Durometer.csv'), 'ReadVariableNames', false, 'Range', 'A:E', 'DatetimeType', 'text');
 
-data.current.hardness.pour_date = string(raw_hardness.Var1);
+% Durometer.csv gives pour dates as mm-dd. Every batch was poured in 2025, so add the
+% year to match the other datasets (OutlierIdentification.m looks them up this way).
+data.current.hardness.pour_date = strcat("2025-", string(raw_hardness.Var1));
 data.current.hardness.test_date = string(raw_hardness.Var2);
 data.current.hardness.ratio = string(raw_hardness.Var3);
 data.current.hardness.test_number = uint8(raw_hardness.Var4);
 data.current.hardness.shore_oo = raw_hardness.Var5;
-data.current.hardness.days_between = daysact(data.current.hardness.pour_date, data.current.hardness.test_date);
+data.current.hardness.days_between = cure_days(data.current.hardness.pour_date, data.current.hardness.test_date);
 
 %% --- Tensile Data ---
 area_mm2 = 24;
@@ -152,21 +154,22 @@ for b = 1:numel(batches)
 
         % 1. Read Raw Extensometer/Machine Data
         M = readmatrix(fullfile(files(k).folder, files(k).name), 'Sheet', 1, 'NumHeaderLines', 3);
-        e = M(:, 9);          % Real strain from DIC
-        L = M(:, 12);         % Load
-        K = M(:, 11);         % Machine Flag (determines movement direction)
+        e = M(:, 9);          % Full-field Lagrange strain E_yy from DIC (Vic-3D)
+        L = M(:, 12);         % Corrected load (N); see Data/Tensile/Tensile_README.md
+        K = M(:, 11);         % Uncorrected load (N); drops below 0 when the cycles start
         
         e_eng = M(:, 23);     % Engineering strain
         lambda_eng = 1 + e_eng; % Stretch ratio from eng. strain
         lambda_dic = 1 + e;
         crossArea = area_mm2;
 
-        % Convert engineering stress to True (Cauchy) stress assuming incompressibility
+        % Stress reported in the paper: s_yy*(1 + E_yy) (Section 4.2). Despite the variable
+        % name, this isn't the true stress, which would multiply s_yy by the stretch ratio sqrt(1 + 2*E_yy).
         stressEng = L ./ crossArea;           
         stressTrue = stressEng .* lambda_dic;  
 
         % 2. Locate Cyclic Block
-        % Find the first row after the cutoff where the machine flag drops below 0 (unloading begins)
+        % Find the first row after the cutoff where the uncorrected load drops below 0 (unloading begins)
         idxStart = find(K(rowCutoff+1:end) < 0, 1, 'first') + rowCutoff;
         if isempty(idxStart)
             warning('%s: no K<0 found; skipping', files(k).name);
@@ -237,7 +240,7 @@ for b = 1:numel(batches)
         if length(parts) >= 3
             test_date = parts{1};
             pour_date = strcat("2025-", parts{2});
-            days_cured = daysact(pour_date, test_date);
+            days_cured = cure_days(pour_date, test_date);
         else
             days_cured = NaN;
         end
@@ -263,4 +266,10 @@ for b = 1:numel(batches)
     end
 end
 
+end
+
+function d = cure_days(pour_date, test_date)
+%cure_days Whole days from pouring to testing, for dates written as yyyy-MM-dd
+%   Uses datetime arithmetic, so the Financial Toolbox (daysact) isn't needed.
+d = days(datetime(test_date, 'InputFormat', 'yyyy-MM-dd') - datetime(pour_date, 'InputFormat', 'yyyy-MM-dd'));
 end

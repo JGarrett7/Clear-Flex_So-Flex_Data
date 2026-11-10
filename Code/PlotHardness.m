@@ -4,7 +4,7 @@ function [] = PlotHardness(data, FigureWidth)
 %   Detailed explanation:
 %   This function extracts the hardness data for each material formulation
 %   ratio, filtering out any previously identified outliers. It visualizes 
-%   the distribution using a boxchart and overlays a linear trendline 
+%   the distribution using box plots and overlays a linear trendline
 %   fitted to the medians of each ratio group.
 %
 %   Inputs:
@@ -20,7 +20,7 @@ end
 % Get unique formulation ratios
 ratios = unique(data.hardness.ratio);
 
-% Initialize dynamic arrays for boxchart
+% Initialize dynamic arrays for the box plots
 x_all = [];
 y_all = [];
 medians = zeros(1, length(ratios));
@@ -46,10 +46,8 @@ fig = figure('Name', 'Hardness Boxplot');
 axes1 = axes('Parent', fig);
 hold(axes1, 'on');
 
-% Generate the boxchart
-b = boxchart(axes1, x_all, y_all);
-b.LineWidth = 1.5;
-b.MarkerStyle = 'none'; % Hide secondary boxchart outliers
+% Draw the box plots, with whiskers to the minimum and maximum (DrawBoxes.m)
+DrawBoxes(axes1, x_all, y_all);
 
 % Fit data with a linear trendline
 [ratio_fit, gof] = fit(transpose(x_positions), transpose(medians), 'poly1');
@@ -57,8 +55,8 @@ b.MarkerStyle = 'none'; % Hide secondary boxchart outliers
 % Format the equation for the legend (using sprintf to keep decimals clean)
 form = sprintf('y = %.3fx+%.3f\n(R^2 = %.3f)', ratio_fit.p1, ratio_fit.p2, gof.rsquare);
 
-% Plot the trendline and save its handle
-h_trend = plot(axes1, x_positions, ratio_fit(x_positions), 'LineWidth', 1.5);
+% Plot the trendline in the second default color (as published) and save its handle
+h_trend = plot(axes1, x_positions, ratio_fit(x_positions), 'LineWidth', 1.5, 'SeriesIndex', 2);
 
 %% --- Figure Formatting ---
 set(axes1, 'Box', 'off', 'XGrid', 'off', 'YGrid', 'off');

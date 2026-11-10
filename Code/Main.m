@@ -11,6 +11,13 @@ clearvars;
 close all;
 clc;
 
+% Work from this script's folder (Code), so the relative paths below work
+% wherever Main.m is started from
+codeFolder = fileparts(mfilename('fullpath'));
+if ~isempty(codeFolder)
+    cd(codeFolder);
+end
+
 %% --- Validation & Initialization ---
 % Robust check for the Data directory regardless of OS (Windows/Mac/Linux)
 if endsWith(pwd, 'Code')

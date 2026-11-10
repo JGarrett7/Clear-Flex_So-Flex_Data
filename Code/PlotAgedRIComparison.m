@@ -4,7 +4,7 @@ function [] = PlotAgedRIComparison(data, FigureWidth)
 %   Detailed explanation:
 %   This function generates one plot per tested wavelength, comparing the 
 %   current (unaged) and aged Refractive Index data across all material 
-%   formulation ratios. It uses shifted boxcharts to display the distributions 
+%   formulation ratios. It uses shifted box plots to display the distributions
 %   side-by-side and fits linear trendlines to the medians of both datasets.
 %   Outlier filtering is applied to unaged data, but omitted for aged data.
 %
@@ -77,15 +77,11 @@ for w_idx = 1:length(wavelengths)
     axes1 = axes('Parent', fig);
     hold(axes1, 'on');
     
-    % Plot Unaged Boxcharts (Blue)
-    b_curr = boxchart(axes1, x_curr_all, y_curr_all, ...
-        'BoxFaceColor', 'b', 'MarkerColor', 'b', 'MarkerStyle', '+', 'BoxWidth', 0.2);
-    b_curr.LineWidth = 1.5;
+    % Plot Unaged Box Plots (Blue), with whiskers to the minimum and maximum
+    DrawBoxes(axes1, x_curr_all, y_curr_all, 'BoxFaceColor', 'b', 'BoxWidth', 0.2);
     
-    % Plot Aged Boxcharts (Red)
-    b_aged = boxchart(axes1, x_aged_all, y_aged_all, ...
-        'BoxFaceColor', 'r', 'MarkerColor', 'r', 'MarkerStyle', 'o', 'BoxWidth', 0.2);
-    b_aged.LineWidth = 1.5;
+    % Plot Aged Box Plots (Red), with whiskers to the minimum and maximum
+    DrawBoxes(axes1, x_aged_all, y_aged_all, 'BoxFaceColor', 'r', 'BoxWidth', 0.2);
     
     % Fit linear trendlines to the calculated medians
     [fit_curr, gof_curr] = fit(transpose(0:5), transpose(median_curr), 'poly1');
@@ -107,7 +103,7 @@ for w_idx = 1:length(wavelengths)
     spacing = 0.002; 
     
     min_tick = floor(y_limits(1)/spacing) * spacing;
-    max_tick = ceil(y_limits(2)/spacing) * spacing + (spacing * 3); 
+    max_tick = ceil(y_limits(2)/spacing) * spacing + (spacing * 4);
     
     ylim(axes1, [min_tick, max_tick]);
     yticks(axes1, min_tick:spacing:max_tick);

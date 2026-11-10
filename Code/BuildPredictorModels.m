@@ -39,7 +39,8 @@ for i = 1:length(string_ratios)
     shore_oo_hard = [shore_oo_hard; vals];
 end
 
-% Fit global linear trendline (matches the visualization in PlotHardness.m)
+% Fit a linear trendline through all non-outlier values. PlotHardness.m fits the
+% six medians instead, so the two trendlines differ slightly.
 data.models.hardness.fit = fit(ratios_hard, shore_oo_hard, 'poly1');
 data.models.hardness.min = min(shore_oo_hard);
 data.models.hardness.max = max(shore_oo_hard);

@@ -33,7 +33,7 @@ fig = figure('Name', figName);
 axes1 = axes('Parent', fig);
 hold(axes1, 'on');
 
-% Plot the completely uncut Vic-3D strain vs true Cauchy stress
+% Plot the completely uncut Vic-3D strain vs stress, s_yy*(1 + E_yy)
 plot(axes1, S_full.eVic, S_full.stressVic, 'b', 'LineWidth', 1.5);
 
 %% --- Figure Formatting ---

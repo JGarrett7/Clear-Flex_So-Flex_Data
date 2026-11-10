@@ -1,0 +1,91 @@
+ratio,model,lowest_aic,S,AIC,parameter,value,unit
+10-0,Neo Hookean,false,0.020,-1045.19,C1,0.098755,MPa
+10-0,Mooney-Rivlin,false,0.002,-1964.27,C10,0.027741,MPa
+10-0,Mooney-Rivlin,false,0.002,-1964.27,C01,0.111391,MPa
+10-0,Mooney-Rivlin 5,true,0.001,-2185.36,C10,0.002089,MPa
+10-0,Mooney-Rivlin 5,true,0.001,-2185.36,C01,0.144081,MPa
+10-0,Mooney-Rivlin 5,true,0.001,-2185.36,C20,3.18443E-4,MPa
+10-0,Mooney-Rivlin 5,true,0.001,-2185.36,C11,0.014041,MPa
+10-0,Mooney-Rivlin 5,true,0.001,-2185.36,C02,-0.014986,MPa
+10-0,Arruda Boyce,false,0.020,-1043.17,mu,0.197502,MPa
+10-0,Arruda Boyce,false,0.020,-1043.17,lambda_m,138.576736,
+10-0,Gent,false,0.021,-1024.83,mu,0.195722,MPa
+10-0,Gent,false,0.021,-1024.83,J_m,90.075869,
+10-0,Yeoh,false,0.004,-1767.76,C1,0.125574,MPa
+10-0,Yeoh,false,0.004,-1767.76,C2,-0.027033,MPa
+10-0,Yeoh,false,0.004,-1767.76,C3,0.007510,MPa
+10-1,Neo Hookean,false,0.017,-1080.46,C1,0.082989,MPa
+10-1,Mooney-Rivlin,false,0.002,-1900.04,C10,0.020052,MPa
+10-1,Mooney-Rivlin,false,0.002,-1900.04,C01,0.097913,MPa
+10-1,Mooney-Rivlin 5,true,0.002,-2011.88,C10,0.016761,MPa
+10-1,Mooney-Rivlin 5,true,0.002,-2011.88,C01,0.105932,MPa
+10-1,Mooney-Rivlin 5,true,0.002,-2011.88,C20,0.003720,MPa
+10-1,Mooney-Rivlin 5,true,0.002,-2011.88,C11,0.012529,MPa
+10-1,Mooney-Rivlin 5,true,0.002,-2011.88,C02,-0.029596,MPa
+10-1,Arruda Boyce,false,0.017,-1078.44,mu,0.165969,MPa
+10-1,Arruda Boyce,false,0.017,-1078.44,lambda_m,127.974621,
+10-1,Gent,false,0.018,-1062.05,mu,0.164534,MPa
+10-1,Gent,false,0.018,-1062.05,J_m,90.084164,
+10-1,Yeoh,false,0.004,-1739.37,C1,0.106375,MPa
+10-1,Yeoh,false,0.004,-1739.37,C2,-0.024618,MPa
+10-1,Yeoh,false,0.004,-1739.37,C3,0.007148,MPa
+10-2,Neo Hookean,false,0.013,-1190.39,C1,0.063002,MPa
+10-2,Mooney-Rivlin,false,0.002,-2023.92,C10,0.016150,MPa
+10-2,Mooney-Rivlin,false,0.002,-2023.92,C01,0.072696,MPa
+10-2,Mooney-Rivlin 5,true,0.001,-2077.87,C10,0.038523,MPa
+10-2,Mooney-Rivlin 5,true,0.001,-2077.87,C01,0.051441,MPa
+10-2,Mooney-Rivlin 5,true,0.001,-2077.87,C20,0.004034,MPa
+10-2,Mooney-Rivlin 5,true,0.001,-2077.87,C11,0.013193,MPa
+10-2,Mooney-Rivlin 5,true,0.001,-2077.87,C02,-0.041188,MPa
+10-2,Arruda Boyce,false,0.013,-1188.36,mu,0.125998,MPa
+10-2,Arruda Boyce,false,0.013,-1188.36,lambda_m,128.194989,
+10-2,Gent,false,0.014,-1172.11,mu,0.124924,MPa
+10-2,Gent,false,0.014,-1172.11,J_m,90.083686,
+10-2,Yeoh,false,0.002,-1863.43,C1,0.080488,MPa
+10-2,Yeoh,false,0.002,-1863.43,C2,-0.018576,MPa
+10-2,Yeoh,false,0.002,-1863.43,C3,0.005424,MPa
+10-3,Neo Hookean,false,0.010,-1386.99,C1,0.042167,MPa
+10-3,Mooney-Rivlin,false,0.002,-2115.34,C10,0.010086,MPa
+10-3,Mooney-Rivlin,false,0.002,-2115.34,C01,0.050527,MPa
+10-3,Mooney-Rivlin 5,true,0.001,-2197.19,C10,0.034720,MPa
+10-3,Mooney-Rivlin 5,true,0.001,-2197.19,C01,0.026825,MPa
+10-3,Mooney-Rivlin 5,true,0.001,-2197.19,C20,0.004069,MPa
+10-3,Mooney-Rivlin 5,true,0.001,-2197.19,C11,0.012795,MPa
+10-3,Mooney-Rivlin 5,true,0.001,-2197.19,C02,-0.041828,MPa
+10-3,Arruda Boyce,false,0.010,-1384.97,mu,0.084331,MPa
+10-3,Arruda Boyce,false,0.010,-1384.97,lambda_m,163.350621,
+10-3,Gent,false,0.010,-1367.76,mu,0.083553,MPa
+10-3,Gent,false,0.010,-1367.76,J_m,90.060286,
+10-3,Yeoh,false,0.002,-2068.29,C1,0.055057,MPa
+10-3,Yeoh,false,0.002,-2068.29,C2,-0.013259,MPa
+10-3,Yeoh,false,0.002,-2068.29,C3,0.003849,MPa
+10-4,Neo Hookean,false,0.007,-1438.83,C1,0.032314,MPa
+10-4,Mooney-Rivlin,false,0.002,-2060.33,C10,0.006463,MPa
+10-4,Mooney-Rivlin,false,0.002,-2060.33,C01,0.040277,MPa
+10-4,Mooney-Rivlin 5,true,0.001,-2207.50,C10,0.026788,MPa
+10-4,Mooney-Rivlin 5,true,0.001,-2207.50,C01,0.021627,MPa
+10-4,Mooney-Rivlin 5,true,0.001,-2207.50,C20,0.004342,MPa
+10-4,Mooney-Rivlin 5,true,0.001,-2207.50,C11,0.013437,MPa
+10-4,Mooney-Rivlin 5,true,0.001,-2207.50,C02,-0.041735,MPa
+10-4,Arruda Boyce,false,0.007,-1436.81,mu,0.064625,MPa
+10-4,Arruda Boyce,false,0.007,-1436.81,lambda_m,143.726550,
+10-4,Gent,false,0.008,-1422.10,mu,0.064061,MPa
+10-4,Gent,false,0.008,-1422.10,J_m,90.071428,
+10-4,Yeoh,false,0.002,-2082.09,C1,0.043039,MPa
+10-4,Yeoh,false,0.002,-2082.09,C2,-0.012065,MPa
+10-4,Yeoh,false,0.002,-2082.09,C3,0.003885,MPa
+10-5,Neo Hookean,false,0.006,-1687.42,C1,0.023846,MPa
+10-5,Mooney-Rivlin,false,0.001,-2420.99,C10,0.005789,MPa
+10-5,Mooney-Rivlin,false,0.001,-2420.99,C01,0.028938,MPa
+10-5,Mooney-Rivlin 5,false,0.001,-2421.63,C10,0.023233,MPa
+10-5,Mooney-Rivlin 5,false,0.001,-2421.63,C01,0.011205,MPa
+10-5,Mooney-Rivlin 5,false,0.001,-2421.63,C20,0.001822,MPa
+10-5,Mooney-Rivlin 5,false,0.001,-2421.63,C11,0.005570,MPa
+10-5,Mooney-Rivlin 5,false,0.001,-2421.63,C02,-0.021191,MPa
+10-5,Arruda Boyce,false,0.006,-1685.40,mu,0.047692,MPa
+10-5,Arruda Boyce,false,0.006,-1685.40,lambda_m,211.712662,
+10-5,Gent,false,0.006,-1666.18,mu,0.047212,MPa
+10-5,Gent,false,0.006,-1666.18,J_m,90.042605,
+10-5,Yeoh,true,0.001,-2425.36,C1,0.031190,MPa
+10-5,Yeoh,true,0.001,-2425.36,C2,-0.006668,MPa
+10-5,Yeoh,true,0.001,-2425.36,C3,0.001671,MPa

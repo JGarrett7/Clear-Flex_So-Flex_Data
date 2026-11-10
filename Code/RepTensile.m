@@ -2,7 +2,7 @@ function [] = RepTensile(D, sampleName, sMax, FigureWidth)
 %RepTensile Plots median monotonic pull with IQR band across batches
 %
 %   Detailed explanation:
-%   This function interpolates monotonic tensile pulls onto a common true 
+%   This function interpolates monotonic tensile pulls onto a common full-field
 %   strain grid. It then calculates the median stress and the Interquartile 
 %   Range (IQR) across all tested batches for a specific material formulation. 
 %   The result is a single median curve bounded by a shaded IQR band, and 

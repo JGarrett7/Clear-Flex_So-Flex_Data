@@ -2,10 +2,10 @@ function [data, outliercount] = OutlierIdentification(data, outlierThreshold)
 %OutlierIdentification Identifies and flags statistical outliers across datasets
 %
 %   Detailed explanation:
-%   This function iterates through the absorbance, hardness, refractive index, 
-%   and tensile datasets to identify statistical outliers. It uses standard 
-%   interquartile ranges (IQR) for optical/hardness data, and median absolute 
-%   deviations for tensile data. For absorbance, it also identifies "curve 
+%   This function iterates through the absorbance, hardness, and refractive
+%   index datasets to identify statistical outliers using standard
+%   interquartile ranges (IQR). Tensile data are not screened for outliers,
+%   so their summary table records 0. For absorbance, it also identifies "curve
 %   outliers" where an entire pouring batch is discarded if too many individual 
 %   wavelengths are flagged. It outputs a summary struct for CSV export.
 %
@@ -149,6 +149,9 @@ for w_idx = 1:length(wavelengths_ri)
 end
 
 %% --- 4. Tensile Outliers ---
+% Tensile tests are not screened for outliers, so every batch records 0. The four
+% tests with DIC correlation failures were excluded before analysis and are not in
+% the repository (see Data/Tensile/Tensile_README.md).
 if isfield(data, 'tensile_cyclic')
     batches = fieldnames(data.tensile_cyclic);
     
@@ -162,15 +165,9 @@ if isfield(data, 'tensile_cyclic')
         batchName = batches{b};
         
         if ~strcmp(batchName, 'fitted_plots')
-            % Find outliers based on the median of Stress100
-            outlierFlags = arrayfun(@(s) isoutlier(s.Stress100, 'median'), data.tensile_cyclic.(batchName));
-            
             % Record the count for the CSV summary
             outliercount.tensile.batch(row_idx) = string(batchName);
-            outliercount.tensile.outliers_removed(row_idx) = sum(outlierFlags);
-            
-            % Delete the outliers completely from the dataset struct
-            data.tensile_cyclic.(batchName) = data.tensile_cyclic.(batchName)(~outlierFlags);
+            outliercount.tensile.outliers_removed(row_idx) = 0;
             
             row_idx = row_idx + 1;
         end

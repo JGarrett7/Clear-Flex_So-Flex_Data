@@ -4,7 +4,7 @@ function [] = BoxStress100_ByMaterial(D, FigureWidth)
 %   Detailed explanation:
 %   Iterates through all tensile data batches, extracts the secant 
 %   modulus (stress at 100% strain) for each specimen, groups them 
-%   by material formulation, and visualizes the distribution using a boxchart.
+%   by material formulation, and visualizes the distribution using box plots.
 %
 %   Inputs:
 %       D           - Struct containing cyclic tensile data batches
@@ -48,7 +48,7 @@ for b = 1:numel(batches)
     end
 end
 
-%% --- Data Formatting for Boxchart ---
+%% --- Data Formatting for Box Plots ---
 % Convert the map into parallel arrays for categorical plotting
 materials = sort(matMap.keys);             
 allVals = []; 
@@ -67,9 +67,14 @@ end
 fig = figure('Name', 'Secant Modulus by Material');
 axes1 = axes('Parent', fig);
 
-% Generate the boxchart (X data first, then Y data)
-b = boxchart(axes1, cats, allVals);
-b.LineWidth = 1.5;
+% Draw the box plots at x = 1, 2, ... in category order, with whiskers to the
+% minimum and maximum (DrawBoxes.m)
+DrawBoxes(axes1, double(cats), allVals);
+
+% Label the x-axis with the material IDs (the margins match published Figure 3d)
+xlim(axes1, [0.25, numel(categories(cats)) + 0.75]);
+xticks(axes1, 1:numel(categories(cats)));
+xticklabels(axes1, categories(cats));
 
 set(axes1, 'Box', 'off', 'XGrid', 'off', 'YGrid', 'off');
 ylabel(axes1, 'Stress at 100 % strain (MPa)');
