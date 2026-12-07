@@ -1,21 +1,73 @@
-# Clear Flex 30 and So-Flex II: data and code
+# Mechanically tunable optical materials for use as elastomeric waveguide deformation sensors
 
-Raw data and MATLAB code for:
+Data and MATLAB code for the paper:
 
-> J. G. Williamson, C. Schell, T. Tyndall, S. A. Holmstrom, P. LoPresti, M. W. Keller, and J. A. Schultz, "Mechanically Tunable Optical Materials for Use as Elastomeric Waveguide Deformation Sensors," *Advanced Engineering Materials* (2026): e71301, https://doi.org/10.1002/adem.71301.
+**J. Garrett Williamson, Caroline Schell, Tanner Tyndall, Scott A. Holmstrom, Peter LoPresti, Michael W. Keller, and Joshua A. Schultz.** "Mechanically Tunable Optical Materials for Use as Elastomeric Waveguide Deformation Sensors." *Advanced Engineering Materials*, 2026, e71301.
 
-The data cover the mechanical and optical properties of combinations of Clear Flex 30 and So-Flex II by Smooth-On, Inc. The scripts reproduce the plotted figures and the statistical tests in the paper from these data, and they include a tool that predicts the properties of intermediate combinations. The Table S1 model parameters were fit separately in Mathematica.
+- DOI: [10.1002/adem.71301](https://doi.org/10.1002/adem.71301)
+- Free full text: [Wiley Online Library](https://onlinelibrary.wiley.com/share/author/RNXHNSFGDABH3RIQJZGX?target=10.1002/adem.71301)
+
+## Summary
+
+Clear Flex 30 is a clear urethane rubber from Smooth-On, Inc., and So-Flex II is a plasticizer that makes it softer. We mixed them in six ratios, from 10:0 to 10:5 parts Clear Flex 30 Part B to So-Flex II, and measured how stiff, hard, and clear each mix is. That matters for soft robots because a waveguide sensor built into a soft finger or actuator has to bend with it. If the sensor is stiffer than the part around it, it resists the motion and changes what it's trying to measure. With this material, you can pick a mix that matches the stiffness you need and still get a clear waveguide, so light passes through with little loss. This repository has the raw tensile, hardness, absorbance, and refractive index data, the MATLAB code that makes the figures and statistics in the paper, and an app that predicts the properties of any mix between 10:0 and 10:5.
 
 ## Requirements
 
-- MATLAB R2025a or later (tested in R2026a)
+- MATLAB R2025a or later (tested in R2026a and R2026b)
 - Curve Fitting Toolbox
 - Statistics and Machine Learning Toolbox
 - Signal Processing Toolbox
 - Symbolic Math Toolbox
 - shadedErrorBar, a community add-on from the MATLAB File Exchange (install it with the Add-On Explorer)
 
-## Quick start
+`Main.m` checks for all of these before it runs. The predictor itself uses the Curve Fitting and the Statistics and Machine Learning toolboxes. The code doesn't run in GNU Octave, which can't read the `arguments` blocks and has no `fitlme`, `table`, or `uifigure`.
+
+## Quick start: predict a mix
+
+The predictor is an app, `Code/MaterialPredictorApp.m`, that you open from `Main.m`.
+
+1. Download or clone the repository and keep the folder structure.
+2. Open `Code/Main.m` and click **Run**.
+3. In the window that opens, select **Create Prediction Data** and **Launch Predictor UI**, and then click **Run Analysis**. You only need **Create Prediction Data** the first time. It fits the models and saves them in `Code/ProcessedData.mat`.
+4. In the predictor, select a property, type a target value inside the tested range shown below the box, and click **Predict Material**.
+
+You can enter one of four properties: the plasticizer ratio, the Shore OO hardness, the 100% modulus, or the refractive index at a wavelength you choose from 400 to 1100 nm. The app finds the mix ratio that gives that value. It then shows the ratio, hardness, and modulus as text, and plots the refractive index (a Cauchy fit) and the attenuation from 400 to 1100 nm.
+
+### Example 1: from a target stiffness to a mix
+
+Select **100% Modulus (MPa)**, enter `0.25`, and click **Predict Material**. The app shows:
+
+```
+Target Formulation: Clear Flex 30 Part B to So-Flex II Ratio of 10:2.74
+Hardness: 66.4 Shore OO
+100% Modulus: 0.250 MPa
+```
+
+### Example 2: from a mix to its properties
+
+Select **Plasticizer Ratio (Parts So-Flex II)**, enter `2.5`, and click **Predict Material**. The app shows:
+
+```
+Target Formulation: Clear Flex 30 Part B to So-Flex II Ratio of 10:2.50
+Hardness: 67.3 Shore OO
+100% Modulus: 0.275 MPa
+```
+
+### Optical values from the plots
+
+The optical predictions appear only as curves. These are the values on the plotted curves at the three wavelengths we measured:
+
+| Wavelength | Refractive index, Example 1 | Refractive index, Example 2 | Attenuation (dB/mm), Example 1 | Attenuation (dB/mm), Example 2 |
+|---|---|---|---|---|
+| 403.2 nm | 1.4988 | 1.4983 | 0.416 | 0.414 |
+| 632.8 nm | 1.4799 | 1.4795 | 0.0094 | 0.0088 |
+| 972.3 nm | 1.4723 | 1.4720 | 0.0116 | 0.0113 |
+
+The attenuation at 403.2 nm is above the top of the app's plot, which shows 0 to 0.1 dB/mm. The optical values assume the same cure time as our samples, about 48 days, and they change as the material ages.
+
+We checked these outputs in MATLAB R2026b by running the code in this repository as committed. Your last digit may differ slightly in other releases.
+
+## Reproducing the paper
 
 1. Download or clone the repository and keep the folder structure.
 2. Open `Code/Main.m` and click **Run**. Main.m switches to the `Code` folder, so it works wherever the repository is saved.
@@ -51,17 +103,19 @@ The values for this material in Table 1 summarize Figures 3d, 5, 6a and 7a-7c. F
 
 Legend positions and text wrapping can differ slightly between MATLAB releases, so regenerated figures may not match the published ones exactly.
 
-## Folder contents
+## Repository contents
 
 | Folder | Contents |
 |---|---|
-| `Code` | MATLAB scripts. `Main.m` runs the analysis. |
+| `Code` | MATLAB scripts. `Main.m` runs the analysis, `BuildPredictorModels.m` fits the predictor models, and `MaterialPredictorApp.m` is the predictor. |
+| `Code/Figures` | Empty until you run the code. Figures are saved here. |
+| `Code/Stats_Output` | Empty until you run the code. Statistics tables are saved here. |
 | `Data/Absorbance` | Spectrophotometer scans from 400 to 1100 nm for six batches and for one batch retested about a year later, plus scans of empty cuvettes and of So-Flex II alone |
 | `Data/Hardness` | `Durometer.csv`, with 150 Shore OO readings from five batches |
 | `Data/Refractive_Index` | Prism coupler readings at 403.2, 632.8 and 972.3 nm for six batches and for one batch retested about a year later |
 | `Data/Tensile` | 32 tensile test workbooks (DIC strain and load) and the Table S1 parameters |
 
-`Data/Pouring Procedure.docx` describes how the samples were mixed and poured. Most data files are named `YYYY-MM-DD_mm-dd_10-R`: the test date, the pour date (all batches were poured in 2025) and the ratio of Clear Flex 30 Part B to So-Flex II. Each data folder has a README with details.
+`Data/Pouring Procedure.docx` describes how the samples were mixed and poured. Most data files are named `YYYY-MM-DD_mm-dd_10-R`: the test date, the pour date (all batches were poured in 2025) and the ratio of Clear Flex 30 Part B to So-Flex II. Each data folder has a README with details. Files the code makes (`ProcessedData.mat`, figures, statistics tables, and the outlier and median curve CSVs) are ignored by git.
 
 ## Analysis notes
 
@@ -73,19 +127,36 @@ Legend positions and text wrapping can differ slightly between MATLAB releases, 
 - **Box plots.** Each box spans the 25th to 75th percentiles with a line at the median, and the whiskers extend to the minimum and maximum of the data shown, after any outlier removal (DrawBoxes.m).
 - **Trend lines.** The trend lines and R^2 values in Figures 5 and 7a-7c are linear fits through the six medians.
 
-## License
-
-- Code (`*.m` files): GNU General Public License v3.0. See `CODE_LICENSE`.
-- Data (all other files): CC0 1.0 Universal. See `DATA_LICENSE`.
-
 ## How to cite
 
-Please cite the paper above.
+If you use these data, the code, or the predictor, please cite the paper:
+
+```bibtex
+@article{Williamson_2026,
+  title     = {Mechanically Tunable Optical Materials for Use as Elastomeric Waveguide Deformation Sensors},
+  author    = {Williamson, J. Garrett and Schell, Caroline and Tyndall, Tanner and Holmstrom, Scott A. and LoPresti, Peter and Keller, Michael W. and Schultz, Joshua A.},
+  journal   = {Advanced Engineering Materials},
+  year      = {2026},
+  month     = nov,
+  pages     = {e71301},
+  publisher = {Wiley},
+  issn      = {1527-2648},
+  doi       = {10.1002/adem.71301},
+  url       = {https://doi.org/10.1002/adem.71301}
+}
+```
+
+GitHub also reads `CITATION.cff` and shows a **Cite this repository** button with the same reference.
+
+## License
+
+- Code (`*.m` files): GNU General Public License v3.0 (GPL-3.0). See `CODE_LICENSE`.
+- Data (all other files): CC0 1.0 Universal (CC0-1.0). See `DATA_LICENSE`.
 
 ## Funding
 
 This work was supported by the NSF through EFRI grant 1935312.
 
-## Contact
+## Using this material or tool?
 
-Questions about the data or code: open an issue on this repository.
+We'd like to hear what you're building. Start a [GitHub Discussion](https://github.com/JGarrett7/Clear-Flex_So-Flex_Data/discussions) or email J. Garrett Williamson at garrettwilliamson@letu.edu. To report a bug in the code, open an issue.

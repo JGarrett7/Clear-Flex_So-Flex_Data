@@ -1,0 +1,76 @@
+cff-version: 1.2.0
+message: "If you use these data or this code, please cite the paper in preferred-citation."
+type: software
+title: "Clear Flex 30 and So-Flex II: data and code for mechanically tunable optical materials"
+abstract: "Raw tensile, hardness, absorbance, and refractive index data and MATLAB code for combinations of Clear Flex 30 and So-Flex II, including an app that predicts the properties of intermediate mixes."
+authors:
+  - family-names: Williamson
+    given-names: J. Garrett
+    orcid: "https://orcid.org/0000-0003-0199-189X"
+    email: garrettwilliamson@letu.edu
+    affiliation: "LeTourneau University; The University of Tulsa"
+  - family-names: Schell
+    given-names: Caroline
+    affiliation: "The University of Tulsa"
+  - family-names: Tyndall
+    given-names: Tanner
+    affiliation: "The University of Tulsa"
+  - family-names: Holmstrom
+    given-names: Scott A.
+    affiliation: "The University of Tulsa"
+  - family-names: LoPresti
+    given-names: Peter
+    affiliation: "The University of Tulsa"
+  - family-names: Keller
+    given-names: Michael W.
+    affiliation: "The University of Tulsa"
+  - family-names: Schultz
+    given-names: Joshua A.
+    affiliation: "The University of Tulsa"
+repository-code: "https://github.com/JGarrett7/Clear-Flex_So-Flex_Data"
+url: "https://doi.org/10.1002/adem.71301"
+license:
+  - GPL-3.0-only
+  - CC0-1.0
+keywords:
+  - soft robotics
+  - optical waveguide
+  - elastomer
+  - materials characterization
+  - MATLAB
+preferred-citation:
+  type: article
+  title: "Mechanically Tunable Optical Materials for Use as Elastomeric Waveguide Deformation Sensors"
+  authors:
+    - family-names: Williamson
+      given-names: J. Garrett
+      orcid: "https://orcid.org/0000-0003-0199-189X"
+      email: garrettwilliamson@letu.edu
+      affiliation: "LeTourneau University; The University of Tulsa"
+    - family-names: Schell
+      given-names: Caroline
+      affiliation: "The University of Tulsa"
+    - family-names: Tyndall
+      given-names: Tanner
+      affiliation: "The University of Tulsa"
+    - family-names: Holmstrom
+      given-names: Scott A.
+      affiliation: "The University of Tulsa"
+    - family-names: LoPresti
+      given-names: Peter
+      affiliation: "The University of Tulsa"
+    - family-names: Keller
+      given-names: Michael W.
+      affiliation: "The University of Tulsa"
+    - family-names: Schultz
+      given-names: Joshua A.
+      affiliation: "The University of Tulsa"
+  journal: "Advanced Engineering Materials"
+  publisher:
+    name: Wiley
+  year: 2026
+  month: 11
+  start: e71301
+  issn: "1527-2648"
+  doi: "10.1002/adem.71301"
+  url: "https://doi.org/10.1002/adem.71301"
